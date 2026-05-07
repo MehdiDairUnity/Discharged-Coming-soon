@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISCHARGED — Power is Survival</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('style.css');
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'neon-orange': '#ff7a00',
+            'neon-green': '#5cff00',
+            'neon-blue': '#00aeff',
+            'neon-yellow': '#ffd500',
+            'dark-bg': '#050505',
+            'dark-panel': '#0d0d0d',
+            'dark-border': '#1a1a1a',
+          },
+          fontFamily: {
+            'pixel': ['"Press Start 2P"', 'cursive'],
+            'orbitron': ['Orbitron', 'sans-serif'],
+            'rajdhani': ['Rajdhani', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="dark-bg selection:bg-neon-orange/30 selection:text-neon-orange">
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="cursor-dot"></div>
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- CRT Overlay -->
+  <div id="crt-overlay" class="crt-overlay">
+    <div class="scanlines"></div>
+    <div class="crt-flicker"></div>
+  </div>
+
+  <!-- Page Load Animation -->
+  <div id="page-loader" class="page-loader">
+    <div class="loader-content">
+      <div class="loader-logo">DISCHARGED</div>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+      <div class="loader-text">INITIALIZING POWER GRID...</div>
+    </div>
+  </div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">DISCHARGED</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#trailer" class="nav-link">Trailer</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#gameplay" class="nav-link">Gameplay</a>
+        <a href="#screenshots" class="nav-link">Screenshots</a>
+        <a href="#chargemode" class="nav-link">Charge Mode</a>
+        <a href="#comingsoon" class="nav-link">Coming Soon</a>
+      </div>
+      <button id="mobile-toggle" class="mobile-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="#hero" class="mobile-link">Home</a>
+    <a href="#trailer" class="mobile-link">Trailer</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#gameplay" class="mobile-link">Gameplay</a>
+    <a href="#screenshots" class="mobile-link">Screenshots</a>
+    <a href="#chargemode" class="mobile-link">Charge Mode</a>
+    <a href="#comingsoon" class="mobile-link">Coming Soon</a>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg-effects">
+      <div class="circuit-lines"></div>
+      <div class="energy-wave wave-1"></div>
+      <div class="energy-wave wave-2"></div>
+      <div class="energy-wave wave-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <!-- Left Character -->
+      <div class="hero-character hero-char-left reveal-left">
+        <div class="char-glow char-glow-orange"></div>
+        <div class="char-silhouette char-superlux">
+          <div class="char-body">
+            <div class="char-eye char-eye-left"></div>
+            <div class="char-eye char-eye-right"></div>
+            <div class="char-stripe"></div>
+            <div class="char-label">SUPERLUX</div>
+            <div class="char-plus">+</div>
+          </div>
+        </div>
+        <div class="char-name-tag">SuperLux</div>
+      </div>
+
+      <!-- Center Title -->
+      <div class="hero-title-block reveal-up">
+        <div class="title-glitch" data-text="DISCHARGED">DISCHARGED</div>
+        <div class="title-sub">Power is Survival.</div>
+        <div class="title-desc">A fast-paced pixel-art arcade action game where Charge = Life = Ammo.</div>
+        <div class="hero-buttons">
+          <a href="#trailer" class="btn-arcade btn-primary">
+            <span class="btn-icon">▶</span>
+            <span>WATCH TRAILER</span>
+            <div class="btn-glow"></div>
+          </a>
+          <a href="#comingsoon" class="btn-arcade btn-secondary">
+            <span class="btn-icon">⟡</span>
+            <span>COMING SOON ON STEAM</span>
+            <div class="btn-glow"></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Character -->
+      <div class="hero-character hero-char-right reveal-right">
+        <div class="char-glow char-glow-red"></div>
+        <div class="char-silhouette char-enemy">
+          <div class="char-body char-body-enemy">
+            <div class="char-eye char-eye-red char-eye-left"></div>
+            <div class="char-eye char-eye-red char-eye-right"></div>
+            <div class="char-stripe char-stripe-red"></div>
+            <div class="char-label char-label-red">ENEMY</div>
+            <div class="char-minus">−</div>
+          </div>
+        </div>
+        <div class="char-name-tag char-name-tag-red">Enemy Unit</div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-arrow">
+        <span>▼</span>
+      </div>
+      <div class="scroll-text">SCROLL DOWN</div>
+    </div>
+  </section>
+
+  <!-- ========== TRAILER SECTION ========== -->
+  <section id="trailer" class="section-section trailer-section">
+    <div class="section-glow-top"></div>
+    <div class="container-wide">
+      <div class="section-header reveal-up">
+        <div class="section-tag">◈ CINEMATIC ◈</div>
+        <h2 class="section-title neon-title">GAMEPLAY <span class="text-neon-orange">TRAILER</span></h2>
+        <div class="title-electric-line"></div>
+      </div>
+
+      <div class="trailer-wrapper reveal-up">
+        <div class="arcade-frame">
+          <div class="frame-corner frame-tl"></div>
+          <div class="frame-corner frame-tr"></div>
+          <div class="frame-corner frame-bl"></div>
+          <div class="frame-corner frame-br"></div>
+          <div class="frame-electric"></div>
+          <div class="video-container">
+            <iframe 
+              src="https://www.youtube.com/embed/2l5Az7KEnQU" 
+              title="DISCHARGED Gameplay Trailer"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="trailer-text reveal-up">
+        <p class="trailer-quote">"Fight. Recharge. Overcharge. Survive."</p>
+        <p class="trailer-desc">Discharged is a fast-paced, skill-driven arcade action game where energy is your only weapon, health, and currency. Master the Charge Mode combat system and survive the collapsing Battery War.</p>
+      </div>
+    </div>
+    <div class="section-glow-bottom"></div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="section-section about-section">
+    <div class="container-wide">
+      <div class="section-header reveal-up">
+        <div class="section-tag">◈ LORE ◈</div>
+        <h2 class="section-title neon-title">ENTER THE <span class="text-neon-green">BATTERY WAR</span></h2>
+        <div class="title-electric-line green"></div>
+      </div>
+
+      <div class="about-narrative reveal-up">
+        <div class="narrative-line"></div>
+        <div class="narrative-block">
+          <p><span class="text-neon-orange font-pixel text-xs">SuperLux</span> is an outdated battery trying to survive in a world dominated by a ruthless corporate energy empire.</p>
+        </div>
+        <div class="narrative-block">
+          <p>Fight through <span class="text-neon-blue">collapsing power zones</span> and uncover the mystery behind the <span class="text-neon-yellow font-semibold">Gridfall</span>.</p>
+        </div>
+        <div class="narrative-block">
+          <p>A world blending <span class="text-neon-green">abandoned battery temples</span>, industrial factories, and <span class="text-neon-orange">neon-powered ruins</span>.</p>
+        </div>
+        <div class="narrative-line"></div>
+      </div>
+
+      <div class="feature-cards">
+        <div class="feature-card reveal-up" style="--delay: 0.1s">
+          <div class="card-glow orange"></div>
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title text-neon-orange">CHARGE = LIFE = AMMO</h3>
+          <p class="card-text">Your energy is everything. Spend it to attack. Absorb it to survive.</p>
+          <div class="card-border-anim"></div>
+        </div>
+        <div class="feature-card reveal-up" style="--delay: 0.3s">
+          <div class="card-glow green"></div>
+          <div class="card-icon">⚔</div>
+          <h3 class="card-title text-neon-green">RISK-BASED COMBAT</h3>
+          <p class="card-text">Dive into enemy attacks to recharge using Charge Mode.</p>
+          <div class="card-border-anim"></div>
+        </div>
+        <div class="feature-card reveal-up" style="--delay: 0.5s">
+          <div class="card-glow blue"></div>
+          <div class="card-icon">✦</div>
+          <h3 class="card-title text-neon-blue">RETRO NEON WORLD</h3>
+          <p class="card-text">A handcrafted pixel-art universe powered by glowing energy cores.</p>
+          <div class="card-border-anim"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GAMEPLAY FEATURES ========== -->
+  <section id="gameplay" class="section-section gameplay-section">
+    <div class="container-wide">
+      <div class="section-header reveal-up">
+        <div class="section-tag">◈ MECHANICS ◈</div>
+        <h2 class="section-title neon-title">CORE <span class="text-neon-yellow">GAMEPLAY</span></h2>
+        <div class="title-electric-line yellow"></div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-block reveal-up" style="--delay:0s">
+          <div class="feature-icon-wrap"><span>🔫</span></div>
+          <h4>Fast-paced Arcade Combat</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.08s">
+          <div class="feature-icon-wrap"><span>⚡</span></div>
+          <h4>Charge Mode System</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.16s">
+          <div class="feature-icon-wrap"><span>💥</span></div>
+          <h4>Overcharge Mechanics</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.24s">
+          <div class="feature-icon-wrap"><span>🏟</span></div>
+          <h4>Wave-based Arenas</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.32s">
+          <div class="feature-icon-wrap"><span>👾</span></div>
+          <h4>Epic Boss Fights</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.40s">
+          <div class="feature-icon-wrap"><span>🎮</span></div>
+          <h4>Pixel-art Environments</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.48s">
+          <div class="feature-icon-wrap"><span>🔋</span></div>
+          <h4>Strategic Energy Mgmt</h4>
+          <div class="feature-line"></div>
+        </div>
+        <div class="feature-block reveal-up" style="--delay:0.56s">
+          <div class="feature-icon-wrap"><span>🔄</span></div>
+          <h4>Replayable Combat Loops</h4>
+          <div class="feature-line"></div>
+        </div>
+      </div>
+
+      <!-- Combat Loop -->
+      <div class="combat-loop reveal-up">
+        <h3 class="loop-title">COMBAT LOOP</h3>
+        <div class="loop-pipeline">
+          <div class="loop-node">
+            <div class="node-icon">⚔</div>
+            <div class="node-label">FIGHT</div>
+            <div class="node-glow orange"></div>
+          </div>
+          <div class="loop-arrow"><span>→</span></div>
+          <div class="loop-node">
+            <div class="node-icon">⚡</div>
+            <div class="node-label">RISK</div>
+            <div class="node-glow yellow"></div>
+          </div>
+          <div class="loop-arrow"><span>→</span></div>
+          <div class="loop-node">
+            <div class="node-icon">🔋</div>
+            <div class="node-label">RECHARGE</div>
+            <div class="node-glow green"></div>
+          </div>
+          <div class="loop-arrow"><span>→</span></div>
+          <div class="loop-node">
+            <div class="node-icon">💥</div>
+            <div class="node-label">OVERCHARGE</div>
+            <div class="node-glow blue"></div>
+          </div>
+          <div class="loop-arrow"><span>→</span></div>
+          <div class="loop-node">
+            <div class="node-icon">⟐</div>
+            <div class="node-label">EVOLVE</div>
+            <div class="node-glow orange"></div>
+          </div>
+        </div>
+        <div class="loop-energy-flow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCREENSHOTS ========== -->
+  <section id="screenshots" class="section-section screenshots-section">
+    <div class="container-wide">
+      <div class="section-header reveal-up">
+        <div class="section-tag">◈ VISUALS ◈</div>
+        <h2 class="section-title neon-title">SCREEN<span class="text-neon-blue">SHOTS</span></h2>
+        <div class="title-electric-line blue"></div>
+      </div>
+
+      <div class="gallery-container reveal-up">
+        <div class="gallery-track" id="gallery-track">
+          <div class="gallery-item" data-label="Gameplay Screenshot 01">
+            <img src="1.jpg" alt="Gameplay Screenshot 01" loading="lazy">
+            <div class="gallery-overlay"><span>Gameplay Screenshot 01</span></div>
+            <div class="gallery-frame-corner tl"></div>
+            <div class="gallery-frame-corner tr"></div>
+            <div class="gallery-frame-corner bl"></div>
+            <div class="gallery-frame-corner br"></div>
+          </div>
+          <div class="gallery-item" data-label="Gameplay Screenshot 02">
+            <img src="2.jpg" alt="Gameplay Screenshot 02" loading="lazy">
+            <div class="gallery-overlay"><span>Gameplay Screenshot 02</span></div>
+            <div class="gallery-frame-corner tl"></div>
+            <div class="gallery-frame-corner tr"></div>
+            <div class="gallery-frame-corner bl"></div>
+            <div class="gallery-frame-corner br"></div>
+          </div>
+          <div class="gallery-item" data-label="Boss Battle">
+            <img src="3.jpg" alt="Boss Battle" loading="lazy">
+            <div class="gallery-overlay"><span>Boss Battle</span></div>
+            <div class="gallery-frame-corner tl"></div>
+            <div class="gallery-frame-corner tr"></div>
+            <div class="gallery-frame-corner bl"></div>
+            <div class="gallery-frame-corner br"></div>
+          </div>
+          <div class="gallery-item" data-label="Arena Combat">
+            <img src="4.jpg" alt="Arena Combat" loading="lazy">
+            <div class="gallery-overlay"><span>Arena Combat</span></div>
+            <div class="gallery-frame-corner tl"></div>
+            <div class="gallery-frame-corner tr"></div>
+            <div class="gallery-frame-corner bl"></div>
+            <div class="gallery-frame-corner br"></div>
+          </div>
+          <div class="gallery-item" data-label="Charge Mode">
+            <img src="5.jpg" alt="Charge Mode" loading="lazy">
+            <div class="gallery-overlay"><span>Charge Mode</span></div>
+            <div class="gallery-frame-corner tl"></div>
+            <div class="gallery-frame-corner tr"></div>
+            <div class="gallery-frame-corner bl"></div>
+            <div class="gallery-frame-corner br"></div>
+          </div>
+          <div class="gallery-item" data-label="Pixel World">
+            <img src="6.jpg" alt="Pixel World" loading="lazy">
+            <div class="gallery-overlay"><span>Pixel World</span></div>
+            <div class="gallery-frame-corner tl"></div>
+            <div class="gallery-frame-corner tr"></div>
+            <div class="gallery-frame-corner bl"></div>
+            <div class="gallery-frame-corner br"></div>
+          </div>
+        </div>
+        <div class="gallery-controls">
+          <button class="gallery-btn gallery-prev" id="gallery-prev">◀</button>
+          <div class="gallery-dots" id="gallery-dots"></div>
+          <button class="gallery-btn gallery-next" id="gallery-next">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHARGE MODE SECTION ========== -->
+  <section id="chargemode" class="section-section charge-section">
+    <div class="charge-storm-bg"></div>
+    <div class="container-wide">
+      <div class="section-header reveal-up">
+        <div class="section-tag">◈ UNIQUE MECHANIC ◈</div>
+        <h2 class="section-title neon-title">CHARGE <span class="text-neon-green">MODE</span></h2>
+        <div class="title-electric-line green"></div>
+      </div>
+
+      <div class="charge-content">
+        <div class="charge-text reveal-up">
+          <p class="charge-desc">When <span class="text-neon-orange font-pixel text-xs">SuperLux</span> runs out of energy, she enters <span class="text-neon-green font-semibold">Charge Mode</span> — absorbing power directly from enemy attacks.</p>
+          <div class="charge-highlight">
+            <div class="highlight-bolt">⚡</div>
+            <p>"Instead of escaping danger… <span class="text-neon-yellow font-bold">you dive INTO it.</span>"</p>
+          </div>
+        </div>
+
+        <div class="charge-visualizer reveal-up">
+          <div class="energy-bar-container">
+            <div class="energy-label">ENERGY</div>
+            <div class="energy-bar">
+              <div class="energy-fill" id="energy-fill"></div>
+              <div class="energy-segments">
+                <div class="e-seg"></div><div class="e-seg"></div><div class="e-seg"></div>
+                <div class="e-seg"></div><div class="e-seg"></div><div class="e-seg"></div>
+                <div class="e-seg"></div><div class="e-seg"></div><div class="e-seg"></div>
+                <div class="e-seg"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="charge-stages">
+            <div class="stage" id="stage-1">
+              <div class="stage-icon">🔫</div>
+              <div class="stage-label">ATTACK</div>
+              <div class="stage-desc">Energy depleting...</div>
+              <div class="stage-arrow">↓</div>
+            </div>
+            <div class="stage" id="stage-2">
+              <div class="stage-icon">⚠️</div>
+              <div class="stage-label">DANGER</div>
+              <div class="stage-desc">Energy critical!</div>
+              <div class="stage-arrow">↓</div>
+            </div>
+            <div class="stage" id="stage-3">
+              <div class="stage-icon">⚡</div>
+              <div class="stage-label">CHARGE MODE</div>
+              <div class="stage-desc">Absorbing enemy power!</div>
+              <div class="stage-arrow">↓</div>
+            </div>
+            <div class="stage" id="stage-4">
+              <div class="stage-icon">💥</div>
+              <div class="stage-label">OVERCHARGE</div>
+              <div class="stage-desc">Maximum power unleashed!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WORLD SECTION ========== -->
+  <section id="world" class="section-section world-section">
+    <div class="container-wide">
+      <div class="section-header reveal-up">
+        <div class="section-tag">◈ UNIVERSE ◈</div>
+        <h2 class="section-title neon-title">RETRO-TECH <span class="text-neon-orange">MEETS</span> NEON <span class="text-neon-blue">CHAOS</span></h2>
+        <div class="title-electric-line orange"></div>
+      </div>
+
+      <div class="world-cards">
+        <div class="world-card reveal-up" style="--delay:0s">
+          <div class="world-card-img">
+            <img src="http://static.photos/industry/640x360/10" alt="Abandoned Battery Temples" loading="lazy">
+          </div>
+          <div class="world-card-content">
+            <h4 class="text-neon-orange">Abandoned Battery Temples</h4>
+            <p>Ancient power shrines where the first batteries once worshipped the Grid.</p>
+          </div>
+          <div class="world-card-glow"></div>
+        </div>
+        <div class="world-card reveal-up" style="--delay:0.15s">
+          <div class="world-card-img">
+            <img src="http://static.photos/construction/640x360/11" alt="Mega-Factories" loading="lazy">
+          </div>
+          <div class="world-card-content">
+            <h4 class="text-neon-blue">Mega-Factories</h4>
+            <p>Colossal industrial complexes where battery units are manufactured and discarded.</p>
+          </div>
+          <div class="world-card-glow"></div>
+        </div>
+        <div class="world-card reveal-up" style="--delay:0.3s">
+          <div class="world-card-img">
+            <img src="http://static.photos/technology/640x360/12" alt="Broken Power Lines" loading="lazy">
+          </div>
+          <div class="world-card-content">
+            <h4 class="text-neon-green">Broken Power Lines</h4>
+            <p>Fractured energy grids crackling with unstable voltage and hidden pathways.</p>
+          </div>
+          <div class="world-card-glow"></div>
+        </div>
+        <div class="world-card reveal-up" style="--delay:0.45s">
+          <div class="world-card-img">
+            <img src="http://static.photos/abstract/640x360/13" alt="Glowing Energy Cores" loading="lazy">
+          </div>
+          <div class="world-card-content">
+            <h4 class="text-neon-yellow">Glowing Energy Cores</h4>
+            <p>Pulsating power sources that fuel the world — and those who dare to absorb them.</p>
+          </div>
+          <div class="world-card-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMING SOON ========== -->
+  <section id="comingsoon" class="section-section comingsoon-section">
+    <div class="comingsoon-bg-core"></div>
+    <div class="container-narrow">
+      <div class="comingsoon-content reveal-up">
+        <h2 class="comingsoon-title font-pixel">COMING <span class="text-neon-orange">SOON</span></h2>
+        <p class="comingsoon-sub">Wishlist DISCHARGED and prepare for the Battery War.</p>
+        
+        <div class="comingsoon-buttons">
+          <a href="#" class="btn-arcade btn-steam">
+            <span class="btn-icon">⟡</span>
+            <span>WISHLIST ON STEAM</span>
+            <div class="btn-glow"></div>
+          </a>
+        </div>
+
+        <div class="newsletter">
+          <p class="newsletter-label">STAY CHARGED — JOIN THE GRID</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email..." class="newsletter-input">
+            <button class="newsletter-btn">SUBSCRIBE ⚡</button>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Discord"><i data-lucide="message-circle"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+          <a href="#" class="social-btn" aria-label="Reddit"><i data-lucide="hash"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-neon-line"></div>
+    <div class="container-wide">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="text-neon-orange font-pixel text-sm">⚡ DISCHARGED</span>
+        </div>
+        <p class="footer-tagline">Power is Survival.</p>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Press Kit</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-branding">
+          <p>© 2025 <span class="text-neon-blue">AtlaStudio</span>. All rights reserved.</p>
+        </div>
+        <div class="footer-social">
+          <a href="#" aria-label="Discord"><i data-lucide="message-circle"></i></a>
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" aria-label="Steam"><i data-lucide="gamepad-2"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
